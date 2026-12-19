@@ -15,8 +15,7 @@
   "prHourlyLimit": 4,
   "lockFileMaintenance": { "enabled": true, "automerge": true, "schedule": ["* 0-6 * * *"] },
   "vulnerabilityAlerts": {
-    "enabled": true,
-    "automerge": true,
+    "description": "Leave out `enabled` and `automerge`: Renovate forces every value here over all packageRules, so they would switch on and merge what a repository's rule disables or holds for a person. Security updates are on by default and merge through `automerge` above.",
     "minimumReleaseAge": null,
     "groupName": "{{#if (or (equals packageName 'astro') (containsString packageName '@astrojs/'))}}astro{{else if (or (equals packageName 'vite') (equals packageName 'vitest') (containsString packageName '@vitest/') (containsString packageName '@vitejs/'))}}vite{{else}}{{{depName}}}{{/if}}",
     "groupSlug": "{{#if (or (equals packageName 'astro') (containsString packageName '@astrojs/'))}}astro-vulnerability{{else if (or (equals packageName 'vite') (equals packageName 'vitest') (containsString packageName '@vitest/') (containsString packageName '@vitejs/'))}}vite-vulnerability{{else}}{{{datasource}}}-{{{depNameSanitized}}}-vulnerability{{/if}}",
