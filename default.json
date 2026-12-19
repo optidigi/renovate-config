@@ -6,6 +6,7 @@
   "schedule": ["* 0-6 * * *"],
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgePackageManagerSync": true,
+  "constraints": { "npm": "<12" },
   "internalChecksFilter": "strict",
   "automerge": true,
   "automergeType": "pr",
