@@ -12,6 +12,7 @@ What it does:
 
 - Updates merge automatically once CI passes. Nobody merges by hand.
 - New releases wait 3 days before Renovate proposes them; security fixes go through right away.
+- A repository's own rule wins for security fixes too: one that disables a package or sets `automerge: false` keeps that. The fix still opens right away unless the package is disabled.
 - npm and pnpm enforce those 3 days for a lockfile refresh. It has no release date of its own, so without this it would wait forever.
 - Coupled packages update together in one PR, majors and security fixes included: `astro` + `@astrojs/*`, and `vite` + `vitest` + `@vitest/*` + `@vitejs/*`.
 - Database major versions (Postgres, MySQL) are never bumped automatically.
