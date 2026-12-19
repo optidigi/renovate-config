@@ -16,4 +16,4 @@ What it does:
 - Coupled packages update together in one PR, majors and security fixes included: `astro` + `@astrojs/*`, and `vite` + `vitest` + `@vitest/*` + `@vitejs/*`.
 - Database major versions (Postgres, MySQL) are never bumped automatically.
 - Our own app images are not touched here. They move through their release pipelines and the release workflow (`release.yml` moves `:stable`).
-- Runs nightly (00:00 to 07:00 Amsterdam). The lockfile is refreshed weekly.
+- Runs nightly (00:00 to 07:00 Amsterdam). Security fixes open at any time. The lockfile is refreshed nightly too, unless a repository sets its own schedule.
