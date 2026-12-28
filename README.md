@@ -17,6 +17,7 @@ What it does:
 - Coupled packages update together in one PR, majors and security fixes included: `astro` + `@astrojs/*`, and `vite` + `vitest` + `@vitest/*` + `@vitejs/*`.
 - Renovate itself writes `package-lock.json` with npm 11. npm 12 refuses some bundled packages, such as Tailwind's, when it only updates the lockfile ([npm/cli#9819](https://github.com/npm/cli/pull/9819) fixes it). Remove `constraints.npm` once an npm 12 release contains that fix. CI and installs are not affected. It also wins over an npm version a repository pins itself.
 - Database major versions (Postgres, MySQL) are never bumped automatically.
+- Payload updates wait for a person to merge them, because they may need a database migration; its internal and canary builds are skipped. GraphQL stays on 16, the version Payload supports.
 - Routine updates and lockfile maintenance are scheduled from 00:00 to 07:00 Amsterdam time by default. Security fixes can open at any time.
 
 ## From dependency PR to deployment
