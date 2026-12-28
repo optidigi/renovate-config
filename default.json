@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared Renovate rules for Optidigi repos: daily, auto-merge everything that passes CI (majors after 14 days), never database engine majors. Merges reach staging via :main and prod via each repo's release workflow.",
+  "description": "Shared dependency update policy for Optidigi and shimmy-aga repositories. Eligible PRs automerge after required checks, subject to repository overrides. App build, release and deployment are handled separately.",
   "extends": ["config:recommended", ":dependencyDashboard", "helpers:pinGitHubActionDigests", "docker:pinDigests"],
   "timezone": "Europe/Amsterdam",
   "schedule": ["* 0-6 * * *"],
@@ -61,7 +61,7 @@
       "enabled": false
     },
     {
-      "description": "Own app images are released by their pipelines and the release workflow, not by Renovate",
+      "description": "First-party app image pins come from app release workflows and the infra image tracker",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["/^ghcr\\.io\\/optidigi\\//", "/^ghcr\\.io\\/shimmy-aga\\//"],
       "enabled": false
