@@ -54,6 +54,20 @@
       "separateMajorMinor": false
     },
     {
+      "description": "Payload keeps client data in Postgres and may need a migration, and apps release merged updates by themselves: a person merges it. Never its internal or canary builds",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["payload", "@payloadcms/**"],
+      "groupName": "payload",
+      "allowedVersions": "!/internal|canary/",
+      "automerge": false
+    },
+    {
+      "description": "Payload supports GraphQL 16: on 17 every query with a variable fails",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["graphql"],
+      "allowedVersions": "<17"
+    },
+    {
       "description": "Database engines: never bump major versions automatically (needs a planned dump/restore)",
       "matchDatasources": ["docker"],
       "matchDepNames": ["postgres", "/(^|/)postgres$/", "mysql", "mariadb", "/siteinabox-postgres$/"],
