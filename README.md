@@ -22,8 +22,10 @@ What it does:
 
 ## From dependency PR to deployment
 
-App CI builds and tests the merged commit, whether it came from Renovate or a developer. Where a scheduled release is configured, eligible Renovate-only changes can be promoted automatically to `:stable`. Feature and mixed changes wait for a manual release. Promotion reuses the tested image digests. `:main` follows successful main builds for apps still using permanent staging. Temporary staging uses an explicitly requested build.
+```
+Renovate PR → CI passes → merges by itself → release moves :stable → infra pins the new image → production
+```
 
-Infra tracks first-party release tags and pins their digests. Separate host approval is the current deployment default. The proposed flow automatically allows routine first-party `:stable` pin changes only after the host independently verifies the exact infra revision, successful CI and current qualification evidence for the complete product image set. Infra code, routing, permissions, vendor updates and risky database migrations still require explicit approval. Renovate handles eligible third-party image updates in infra under its repository rules. See the [infra host approval guide](https://github.com/optidigi/infra/blob/main/docs/host-approval.md).
-
-Before enabling automatic deployment, verify an eligible dependency update from merge SHA through qualification, unchanged digests at promotion, tracker pins and running image versions. Verify that mixed changes wait for a manual release and that missing or stale evidence, incomplete image sets and out-of-scope changes cannot deploy automatically.
+- **App repositories:** some apps release after every merge to `main`. Others release Renovate-only changes on weekdays and wait for a person as soon as anything else was merged, or when an update can change a database. The exact rules are in each app's `release.yml`. A release never rebuilds: it points `:stable` at the image CI already tested.
+- **Production** follows `:stable` by image digest. There is no staging and no separate approval after a release.
+- **Third-party images** (databases, proxies) are pinned in the infra repository. Renovate updates them there with PRs that merge at night once CI passes.
